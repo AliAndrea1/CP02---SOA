@@ -24,8 +24,8 @@ API REST para gerenciamento de salas de reunião e reservas, desenvolvida com Ja
 
 ```bash
 # Clonar o repositório
-git clone https://github.com/seu-usuario/meeting-room-api.git
-cd meeting-room-api
+git clone https://github.com/AliAndrea1/CP02---SOA.git
+cd CP02---SOA
 
 # Compilar e executar
 Ir no arquivo MeetingRoomApplication é apertar no botão de executar ▶️
