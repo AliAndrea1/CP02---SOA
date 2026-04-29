@@ -1,0 +1,151 @@
+MeetingRoomAPI - Requisições para Insomnia / Postman
+
+BASE URL:
+http://localhost:8080
+
+Console H2: http://localhost:8080/h2-console
+  JDBC URL: jdbc:h2:mem:meetingroom
+  Username: sa
+  Password:
+
+========================================
+1. CRIAR SALA
+========================================
+POST /api/salas
+
+Body (JSON) - Exemplo:
+{
+  "nome": "3ESPZ",
+  "capacidade": 40,
+  "localizacao": "2º Andar - Bloco A"
+}
+
+Outro exemplo:
+{
+  "nome": "3ESPY",
+  "capacidade": 35,
+  "localizacao": "1º Andar - Bloco B"
+}
+
+========================================
+2. LISTAR SALAS
+========================================
+GET /api/salas
+
+========================================
+3. BUSCAR SALA POR ID
+========================================
+GET /api/salas/{id}
+
+Exemplo:
+GET /api/salas/1
+
+========================================
+4. ATUALIZAR SALA
+========================================
+PUT /api/salas/{id}
+
+Exemplo:
+PUT /api/salas/1
+
+Body (JSON):
+{
+  "nome": "3ESPZ Atualizada",
+  "capacidade": 35,
+  "localizacao": "3º Andar - Bloco A"
+}
+
+========================================
+5. DELETAR SALA
+========================================
+DELETE /api/salas/{id}
+
+Exemplo:
+DELETE /api/salas/1
+
+========================================
+6. CRIAR RESERVA VINCULADA A UMA SALA
+========================================
+
+O vínculo da reserva com a sala é feito pelo ID da sala na URL.
+
+POST /api/reservas/{salaId}
+
+Exemplo:
+POST /api/reservas/1
+
+Body (JSON):
+{
+  "responsavel": "Ali Andrea",
+  "dataHoraInicio": "2025-12-10T09:00:00",
+  "dataHoraFim": "2025-12-10T11:00:00"
+}
+
+Outro exemplo (mesmo dia, horário diferente - sem conflito):
+{
+  "responsavel": "Maria Molle",
+  "dataHoraInicio": "2025-12-10T14:00:00",
+  "dataHoraFim": "2025-12-10T16:00:00"
+}
+
+========================================
+7. LISTAR RESERVAS
+========================================
+GET /api/reservas
+
+Resposta esperada:
+[
+  {
+    "id": 1,
+    "responsavel": "Ali Andrea",
+    "dataHoraInicio": "2025-12-10T09:00:00",
+    "dataHoraFim": "2025-12-10T11:00:00",
+    "status": "ATIVA",
+    "sala": {
+      "id": 1,
+      "nome": "3ESPZ",
+      "capacidade": 40,
+      "localizacao": "2º Andar - Bloco A"
+    }
+  }
+]
+
+========================================
+8. CANCELAR RESERVA
+========================================
+DELETE /api/reservas/{id}/cancelar
+
+Exemplo:
+DELETE /api/reservas/1/cancelar
+
+========================================
+9. ERROS ESPERADOS (400 Bad Request)
+========================================
+POST /api/reservas/1 com datas em conflito:
+Já existe uma reserva ativa nesse horário para a sala '3ESPZ'.
+
+POST /api/reservas/1 sem responsável:
+Responsável é obrigatório.
+
+POST /api/reservas/1 com dataHoraFim antes do início:
+Data/hora de fim deve ser posterior ao início.
+
+POST /api/salas sem nome:
+Nome da sala é obrigatório.
+
+POST /api/salas com capacidade zero:
+"Capacidade deve ser maior que zero.
+
+========================================
+10. TESTE DE ERRO (SALA NÃO ENCONTRADA - 404)
+========================================
+POST /api/reservas/99
+
+Body (JSON):
+{
+  "responsavel": "Teste",
+  "dataHoraInicio": "2025-12-10T09:00:00",
+  "dataHoraFim": "2025-12-10T11:00:00"
+}
+
+Sala não encontrada com id: 99
